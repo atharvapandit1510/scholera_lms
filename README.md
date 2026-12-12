@@ -22,7 +22,7 @@ Import this repository into Vercel (or deploy it with the Vercel CLI), then conn
 3. Add a strong `ADMIN_PASSWORD` environment variable in Vercel's project settings.
 4. Deploy. The API creates its tables on the first request.
 
-Vercel auto-detects the root Express app exported from `index.js`. Vercel's function request limit means this server-upload flow accepts files up to 4 MB. Local uploads allow up to 50 MB. The existing local JSON data in `data/` is not automatically copied to Neon; add that course content after deployment or migrate it separately.
+Vercel serves `index.html` and rewrites `/api/*` requests through the shared serverless function in `api/index.js`, which forwards to the Express API in `vercel-app.js`. Vercel's function request limit means this server-upload flow accepts files up to 4 MB. Local uploads allow up to 50 MB. The existing local JSON data in `data/` is not automatically copied to Neon; add that course content after deployment or migrate it separately.
 
 The professor password is a shared write gate, not individual accounts or role-based identity. Course pages and published files are readable by anyone with the site URL; do not put sensitive student records in this app. Neon and Vercel Blob retain data across deployments.
 
