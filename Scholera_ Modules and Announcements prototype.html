@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Scholera: Modules and Announcements</title>
+<meta name="claude:search" content="Working prototype of a university learning management system course page. A professor creates weekly modules, uploads files with simulated progress and failures, publishes, and sends an announcement to 200 students with a delivery report. A student searches files, sees this week, and reads announcements. Plain light theme. Resembles Canvas, Moodle or Blackboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--mut:#5c5c57;--bd:#d9d9d4;--bg:#f6f6f3;--ac:#1f4e79;--act:#e8eef5;--ok:#1e6b3a;--okb:#e6f2ea;--wn:#8a5a00;--wnb:#fbf0d9;--er:#b3261e;--erb:#fbe9e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.brand{color:var(--ac);font-weight:700;font-size:19px}.grow{flex:1}
+.seg{display:flex;background:#ededE8;border-radius:8px;padding:2px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:6px;font-weight:500;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600}
+.demo{background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 20px;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo button{font-size:14px;padding:6px 10px}
+main{max-width:980px;margin:0 auto;padding:20px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:0}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.nav{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.nav button{border:0;background:none;padding:12px 14px;font-weight:500;color:var(--mut);border-bottom:3px solid transparent}
+.nav button.on{color:var(--ac);font-weight:700;border-color:var(--ac)}
+.btn{border:1px solid #8f8f88;background:#fff;border-radius:7px;padding:9px 15px;font-weight:500}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.d{border-color:var(--er);color:var(--er)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;align-items:center;gap:12px}.wrap{flex-wrap:wrap}.between{justify-content:space-between}
+.pill{display:inline-block;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600;background:#ededE8;color:#3d3d39;white-space:nowrap}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.wn{background:var(--wnb);color:var(--wn)}.pill.er{background:var(--erb);color:var(--er)}.pill.bl{background:var(--act);color:var(--ac)}
+.badge{width:40px;height:40px;border-radius:6px;background:#ededE8;color:var(--mut);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.card{border:1px solid var(--bd);border-radius:8px;margin:12px 0;overflow:hidden;background:#fff}
+.mh{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px}
+.mh.open{background:var(--act)}
+.mh .t{flex:1;min-width:0;font-weight:500}.mh .t b{color:var(--ac);margin-right:10px}
+.file{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bd);padding:12px 16px;min-height:68px}
+.file .fn{flex:1;min-width:0;font-weight:500;overflow-wrap:anywhere}.file small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.fail{background:#fdf4f3}.er-t{color:var(--er)}
+.bar{height:8px;background:#e3e3de;border-radius:4px;overflow:hidden;min-width:120px;flex:1}.bar i{display:block;height:100%;background:var(--ac)}.bar.ok i{background:var(--ok)}
+input[type=text],input[type=number],textarea,select{border:1px solid #8f8f88;border-radius:8px;padding:11px 12px;width:100%;background:#fff}
+textarea{min-height:120px;resize:vertical}
+label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chip{border:1px solid #8f8f88;background:#fff;border-radius:20px;padding:9px 15px;font-weight:500;white-space:nowrap}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.srch input{height:50px;font-size:17px}
+.drop{border:1px dashed #8f8f88;border-radius:8px;padding:14px;text-align:center;margin:12px 16px;color:var(--mut)}
+.drop input{margin-top:6px;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.met{border-radius:8px;padding:14px;background:var(--bg)}.met b{display:block;font-size:32px;line-height:1.1}
+.two{display:grid;grid-template-columns:1fr 340px;gap:24px}
+@media(max-width:760px){.two{grid-template-columns:1fr}main{padding:14px}.hide-s{display:none}}
+.panel{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:16px}.panel h3{margin:0 0 10px;font-size:18px}
+.k{font-size:13px;font-weight:700;color:var(--mut);margin-top:12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);font-size:14px}th{background:var(--bg);color:var(--mut);font-size:13px}
+.ann{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bd);padding:14px 4px}
+.ann.un{background:#f4f7fb}.dot{width:10px;height:10px;border-radius:50%;margin-top:8px;flex:none}.un .dot{background:var(--ac)}.un b{font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:12px 18px;border-radius:8px;max-width:90vw;z-index:9}
+.empty{text-align:center;padding:48px 16px}.empty h2{margin-bottom:6px}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const K='scholera-proto-v1',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=n=>{const x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x)};
+const TY=n=>/\.pdf$/i.test(n)?'PDF':/\.pptx?$/i.test(n)?'PPT':/\.mp4$/i.test(n)?'MP4':'DOC';
+const CUR=14;let S={role:'student',view:'mat',wk:CUR,q:'',open:{},sec:'All',pg:0,nm:false,comp:null,cur:null,toast:'',uid:1000};
+function seed(){
+ const T=['Introduction and complexity','Arrays and linked lists','Stacks and queues','Recursion','Sorting I','Sorting II','Searching','Tree basics','Binary search trees','Balanced search trees','Heaps and priority queues','Hashing','Graph algorithms I: traversal','Graph algorithms II: shortest paths','Course review and exam prep'];
+ const C=[10,10,7,8,8,9,8,8,9,7,10,8,9,6,3],N=['Lecture {n} slides.pptx','Lab {n} handout.pdf','Reading: Chapter {n}.pdf','Practice problems {n}.pdf','Lecture {n} recording.mp4','Lab {n} solutions.pdf','Tutorial {n} notes.pdf','Quiz {n} review.pdf','Worksheet {n}.pdf','Reference sheet {n}.pdf'];
+ const mods=[],mats=[];let id=1;
+ T.forEach((t,i)=>{const w=i+1;mods.push({id:'m'+w,week:w,title:t,pub:w<15});for(let j=0;j<C[i];j++){const nm=N[j].replace('{n}',w);mats.push({id:'f'+id,mod:'m'+w,name:nm,size:Math.round((100+R(id)*3900)*(/mp4/.test(nm)?40:1)),st:'ready',new:w==14&&j<2});id++}});
+ const F='Aarav Diya Rohan Ananya Kabir Isha Vihaan Meera Arjun Saanvi Kiran Tara Neel Riya Dev Anika Rahul Sneha Yash Pooja'.split(' '),L='Mehta Shah Iyer Nair Deshmukh Patil Joshi Kulkarni Rao Pillai Gupta Sharma Menon Bhat Kapoor Desai Jain Reddy Verma Sen'.split(' ');
+ const studs=[...Array(200)].map((_,i)=>({id:i,name:F[i%20]+' '+L[(i*7+Math.floor(i/20))%20],sec:i<104?'A':'B',last:['Mon 8 Dec','Tue 2 Dec','Fri 5 Dec','Wed 10 Dec','Sat 6 Dec','Thu 4 Dec'][i%6]}));
+ const all=studs.map(s=>s.id);
+ const anns=[{id:'a2',n:2,title:'Monday class is in Room B204',body:'The usual room is being used for a placement test. Same time, 10:00.',files:[],st:'sent',sent:200,when:'Fri 5 Dec',opened:all.filter(i=>R(i+7)<.93)},{id:'a1',n:1,title:'Week 14 slides are up',body:'Lecture 14 slides and the Lab 14 handout are in Week 14.',files:['f'+(mats.findIndex(m=>m.mod=='m14')+1)],st:'sent',sent:200,when:'Mon 1 Dec',opened:all.filter(i=>R(i+3)<.9)}];
+ return{mods,mats,studs,anns,read:{a1:1}}
+}
+let D=JSON.parse(localStorage.getItem(K)||'null')||seed();
+D.mats.forEach(m=>{if(m.st=='uploading')m.st='failed',m.why='Interrupted when the page was reloaded'});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const mod=id=>D.mods.find(m=>m.id==id),wkOf=m=>mod(m.mod).week;
+const pill=(t,k='')=>`<span class="pill ${k}">${t}</span>`,kb=n=>n>=1024?(n/1024).toFixed(1)+' MB':n+' KB';
+function ch(a){const s=a.sent;return{app:200,email:Math.min(197,Math.round(s*197/200)),push:Math.min(141,Math.round(s*141/200))}}
+function reach(i){return['Scholera'].concat([5,77,140].includes(i)?[]:['email']).concat(i%7<5?['phone']:[]).join(', ')}
+function toast(t){S.toast=t;draw();clearTimeout(toast.h);toast.h=setTimeout(()=>{S.toast='';draw()},2600)}
+setInterval(()=>{let c=0;D.mats.forEach(m=>{if(m.st=='uploading'){m.prog+=6+Math.random()*12;c=1;if(m.fail&&m.prog>41){m.st='failed';m.why='The connection dropped at 41%. Nothing was saved for this file.'}else if(m.prog>=100){m.st='ready';m.new=true}}});
+ D.anns.forEach(a=>{if(a.st=='sending'){c=1;a.sent=Math.min(200,a.sent+8+Math.random()*14|0);if(a.sent>=200)done(a)}});if(c){save();draw()}},450);
+function done(a){a.st='sent';a.sent=Math.round(a.sent);a.opened=D.studs.filter(s=>R(s.id+a.n*5)<.84*a.sent/200).map(s=>s.id)}
+function files(list,wk){return list.map(m=>`<button class="file" data-a="openf" data-i="${m.id}"><span class="badge">${TY(m.name)}</span><span class="fn">${esc(m.name)}<small>${wk?'Week '+wkOf(m)+' · '+esc(mod(m.mod).title)+' · ':''}${kb(m.size)}</small></span>${m.new?pill('New','bl'):''}</button>`).join('')}
+function stuMat(){const pm=D.mods.filter(m=>m.pub),ok=D.mats.filter(x=>x.st=='ready'&&mod(x.mod).pub);
+ if(!pm.length)return`<div class="empty"><h2>Nothing here yet</h2><p class="mut">Your professor has not published anything for this course. When they do, it will appear here.</p></div>`;
+ const q=S.q.trim().toLowerCase();let h=`<div class="srch"><input type="text" id="q" placeholder="Search files in this course" value="${esc(S.q)}" aria-label="Search files"></div>`;
+ if(q){const r=ok.filter(x=>x.name.toLowerCase().includes(q)).sort((a,b)=>wkOf(b)-wkOf(a));return h+`<p class="mut sm">${r.length} files match “${esc(S.q)}”, newest week first</p><div class="card">${r.length?files(r,1):'<p class="mut" style="padding:16px">No files match. Try a shorter word.</p>'}</div>`}
+ const ws=[CUR,...[...Array(5)].map((_,i)=>CUR-1-i)];h+=`<div class="chips">${ws.map((w,i)=>`<button class="chip ${S.wk==w?'on':''}" data-a="chip" data-v="${w}">${i?'Wk '+w:'This week'}</button>`).join('')}<button class="chip ${S.wk=='all'?'on':''}" data-a="chip" data-v="all">All weeks</button></div>`;
+ const list=S.wk=='all'?pm.slice().sort((a,b)=>b.week-a.week):pm.filter(m=>m.week==S.wk);
+ if(!list.length)h+=`<p class="mut">Nothing published for week ${S.wk} yet.</p>`;
+ return h+list.map(m=>{const f=ok.filter(x=>x.mod==m.id),o=S.wk!='all'||S.open[m.id],nw=f.filter(x=>x.new).length;return`<div class="card"><button class="mh ${o?'open':''}" style="width:100%;border:0;background:${o?'':'none'};text-align:left" data-a="tog" data-i="${m.id}"><span class="t"><b>Week ${m.week}</b>${esc(m.title)}</span>${nw?pill(nw+' new','ok'):''}<span class="mut sm">${f.length} files</span></button>${o?files(f):''}</div>`}).join('')}
+function stuAnn(){const l=D.anns.filter(a=>a.st!='draft');return`<div>${l.map(a=>`<button class="ann ${D.read[a.id]?'':'un'}" data-a="oann" data-i="${a.id}"><span class="dot"></span><span><b>${esc(a.title)}</b><br><span class="mut sm">${esc(a.body).slice(0,90)}…</span><br><span class="mut sm">${a.when||'Just now'}${a.files.length?' · '+a.files.length+' files':''}</span></span></button>`).join('')||'<div class="empty"><h2>No announcements yet</h2></div>'}</div>`}
+function annRead(a){const f=a.files.map(i=>D.mats.find(m=>m.id==i)).filter(Boolean);return`<p><button class="btn" data-a="view" data-v="${S.role=='student'?'ann':'anns'}">‹ Announcements</button></p><h1>${esc(a.title)}</h1><p class="mut sm">Prof. A. Kulkarni · ${a.when||'Just now'}</p><p>${esc(a.body)}</p>${f.length?`<h2>Files in this announcement</h2><div class="card">${files(f.filter(x=>x.st=='ready'))}</div>`:''}`}
+function profMods(){const ms=D.mods.slice().sort((a,b)=>b.week-a.week),tot=D.mats.length;
+ let h=`<div class="row between wrap"><div><h1>Modules</h1><p class="mut sm" style="margin:0">${D.mods.length} modules · ${tot} materials · ${D.mods.filter(m=>!m.pub).length} draft</p></div><div class="row"><button class="btn" data-a="comp">Announce to class</button><button class="btn p" data-a="nm">+ New module</button></div></div>`;
+ if(S.nm)h+=`<div class="panel" style="margin-top:12px"><div class="row wrap"><div style="width:110px"><label class="l" for="nw">Week</label><input type="number" id="nw" value="${Math.max(0,...D.mods.map(m=>m.week))+1}"></div><div style="flex:1;min-width:200px"><label class="l" for="nt">Title</label><input type="text" id="nt" placeholder="For example, Dynamic programming"></div></div><p><button class="btn p" data-a="mk">Create draft module</button></p></div>`;
+ if(!D.mods.length)return h+`<div class="empty"><h2>Add your first module</h2><p class="mut">Create a module, then add files to it. Nothing is visible to students until you publish.</p></div>`;
+ return h+ms.map(m=>{const f=D.mats.filter(x=>x.mod==m.id),o=S.open[m.id],rd=f.filter(x=>x.st=='ready').length,bad=f.length-rd;return`<div class="card"><div class="mh ${o?'open':''}"><button style="border:0;background:none;text-align:left;flex:1;min-width:0;padding:0" class="t" data-a="tog" data-i="${m.id}"><b>${o?'⌄':'›'} Week ${m.week}</b>${esc(m.title)}</button><span class="mut sm hide-s">${f.length} materials</span>${pill(m.pub?'Published':'Draft',m.pub?'ok':'wn')}<button class="btn sm" data-a="pub" data-i="${m.id}">${m.pub?'Unpublish':'Publish '+rd+' ready'}</button></div>${o?f.map(x=>`<div class="file ${x.st=='failed'?'fail':''}" style="cursor:default"><span class="badge">${TY(x.name)}</span><span class="fn">${esc(x.name)}<small class="${x.st=='failed'?'er-t':''}">${x.st=='failed'?esc(x.why):kb(x.size)}</small>${x.st=='uploading'?`<div class="row"><div class="bar"><i style="width:${Math.min(100,x.prog)|0}%"></i></div><small>${Math.min(100,x.prog)|0}%</small></div>`:''}</span>${x.st=='ready'?pill('Ready','ok'):x.st=='failed'?pill('Failed','er'):pill('Uploading','bl')}${x.st=='failed'?`<button class="btn p sm" data-a="retry" data-i="${x.id}">Retry</button>`:''}<button class="btn sm" data-a="rm" data-i="${x.id}">${x.st=='uploading'?'Cancel':'Remove'}</button></div>`).join('')+`<div class="drop">Add files to Week ${m.week}<br><input type="file" multiple data-mod="${m.id}" aria-label="Add files to week ${m.week}"></div>${bad?`<p class="sm mut" style="margin:0 16px 14px">${bad} file${bad>1?'s are':' is'} not ready. Publishing leaves ${bad>1?'them':'it'} out. A failed file never blocks the others.</p>`:''}`:''}</div>`}).join('')}
+function comp(){const c=S.comp,m=mod(c.mod),f=D.mats.filter(x=>x.mod==c.mod&&x.st=='ready');
+ return`<p class="mut sm">Announcements › New announcement</p><h1>New announcement</h1><div class="two"><div><label class="l" for="ct">Title</label><input type="text" id="ct" value="${esc(c.t)}"><label class="l" for="cb">Message</label><textarea id="cb">${esc(c.b)}</textarea><label class="l" for="cm">Module to publish with it</label><select id="cm">${D.mods.slice().sort((a,b)=>b.week-a.week).map(x=>`<option value="${x.id}" ${x.id==c.mod?'selected':''}>Week ${x.week}: ${esc(x.title)}${x.pub?' (published)':' (draft)'}</option>`).join('')}</select><label class="l">Files in this announcement (students tap straight to them)</label><div class="card">${f.map(x=>`<label class="file" style="cursor:pointer"><input type="checkbox" data-a="ctgl" data-i="${x.id}" ${c.files.includes(x.id)?'checked':''}><span class="badge">${TY(x.name)}</span><span class="fn">${esc(x.name)}<small>${kb(x.size)}</small></span></label>`).join('')||'<p class="mut" style="padding:14px">No ready files in this module.</p>'}</div></div>
+ <div class="panel"><h3>Before you send</h3><div class="k">TO</div><b>All 200 students in CS301</b><div class="sm mut">Section A: 104 · Section B: 96</div><div class="k">HOW THEY WILL HEAR</div><b>Scholera 200 · Email 197 · Phone 141</b><div class="sm mut">3 students have no email on file and will only see it in Scholera.</div><div class="k">ALSO HAPPENS</div><b>${m.pub?'Week '+m.week+' is already visible':'Week '+m.week+' becomes visible to students'}</b><div class="sm mut">${D.mats.filter(x=>x.mod==c.mod&&x.st!='ready').length} files that are not ready stay hidden.</div><p><button class="btn p" style="width:100%" data-a="send" ${c.t.trim()?'':'disabled'}>${m.pub?'Send to 200 students':'Publish Week '+m.week+' and send to 200 students'}</button></p></div></div>`}
+function profAnns(){return`<div class="row between wrap"><h1>Announcements</h1><button class="btn p" data-a="comp">New announcement</button></div>${D.anns.map(a=>`<button class="ann" data-a="oann" data-i="${a.id}"><span><b>${esc(a.title)}</b><br><span class="mut sm">${a.when||'Just now'} · ${a.st=='sending'?'Sending…':a.opened.length+' of 200 opened'}</span></span></button>`).join('')||'<div class="empty"><h2>No announcements yet</h2></div>'}`}
+function report(a){const c=ch(a),no=D.studs.filter(s=>!(a.opened||[]).includes(s.id)),fl=no.filter(s=>S.sec=='All'||s.sec==S.sec),pg=fl.slice(S.pg*8,S.pg*8+8);
+ let h=`<p><button class="btn" data-a="view" data-v="anns">‹ Announcements</button></p><div class="row wrap"><h1>${a.st=='sending'?'Sending to 200 students':a.st=='stopped'?'Stopped':'Sent to 200 students'}</h1>${a.st=='sent'?pill('Sent','ok'):a.st=='sending'?pill('Sending','bl'):pill('Stopped','wn')}<span class="grow"></span>${a.st=='sending'?'<button class="btn d" data-a="stop">Stop sending</button>':''}</div><p class="mut">${esc(a.title)}</p>`;
+ if(a.st=='sending'||a.st=='stopped'){const bar=(n,t,l)=>`<div class="row" style="margin:10px 0"><span style="width:120px;font-weight:600">${n}</span><div class="bar ${l?'ok':''}"><i style="width:${100*l/t||100*c[l]}%"></i></div><span>${l} of ${t}</span></div>`;
+  h+=`<div class="panel"><div class="row" style="align-items:baseline"><b style="font-size:42px">${Math.round(a.sent)}</b><span>of 200 students notified on every channel they use</span></div><div class="bar"><i style="width:${a.sent/2}%"></i></div><div style="margin-top:12px">${[['In Scholera',200,c.app],['Email',197,c.email],['Phone alert',141,c.push]].map(([n,t,v])=>`<div class="row" style="margin:10px 0"><span style="width:120px;font-weight:600">${n}</span><div class="bar ${v==t?'ok':''}"><i style="width:${v/t*100}%"></i></div><span>${v} of ${t}</span></div>`).join('')}</div></div><div class="grid"><div class="met"><b class="sm">Leave this page</b>Sending continues. The report is under Announcements.</div><div class="met"><b class="sm">If you stop now</b>The ${200-Math.round(a.sent)} not yet notified by email or phone will not be. The post stays visible in Scholera.</div></div>`;return h}
+ h+=`<div class="grid"><div class="met"><b>200</b>Sent</div><div class="met" style="background:var(--okb)"><b style="color:var(--ok)">${a.opened.length}</b>Opened (${Math.round(a.opened.length/2)}%)</div><div class="met" style="background:var(--wnb)"><b style="color:var(--wn)">${no.length}</b>Not opened yet</div><div class="met" style="background:var(--erb)"><b style="color:var(--er)">3</b>No email on file</div></div><p class="sm mut">“Opened” means opened in Scholera or tapped a link in the email or alert.</p>`;
+ h+=`<div class="card"><div class="row wrap" style="padding:14px 16px"><h2>Not opened (${no.length})</h2>${['All','A','B'].map(s=>`<button class="chip ${S.sec==s?'on':''}" data-a="sec" data-v="${s}">${s=='All'?'All':'Section '+s}</button>`).join('')}<span class="grow"></span><button class="btn p" data-a="remind" ${no.length?'':'disabled'}>Remind these ${no.length} students</button></div>${a.rem?'<p class="sm mut" style="margin:0 16px 10px">Reminder sent. Some students have opened it since.</p>':''}<div style="overflow-x:auto"><table><tr><th>Student</th><th>Section</th><th>Last in Scholera</th><th>Reached by</th></tr>${pg.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${s.sec}</td><td>${s.last}</td><td>${reach(s.id)}</td></tr>`).join('')}</table></div><div class="row between" style="padding:12px 16px"><span class="sm mut">Showing ${pg.length?S.pg*8+1:0}–${S.pg*8+pg.length} of ${fl.length}</span><span><button class="btn sm" data-a="pg" data-v="-1" ${S.pg?'':'disabled'}>Previous 8</button> <button class="btn sm" data-a="pg" data-v="1" ${(S.pg+1)*8<fl.length?'':'disabled'}>Next 8</button></span></div></div>`;return h}
+function draw(){const ae=document.activeElement,id=ae&&ae.id,ss=ae&&ae.selectionStart;const stu=S.role=='student',un=D.anns.filter(a=>!D.read[a.id]).length;let b;
+ if(S.view=='annr')b=annRead(D.anns.find(a=>a.id==S.cur));else if(S.view=='rep')b=report(D.anns.find(a=>a.id==S.cur));
+ else if(stu)b=`<div class="nav"><button class="${S.view=='mat'?'on':''}" data-a="view" data-v="mat">Materials</button><button class="${S.view=='ann'?'on':''}" data-a="view" data-v="ann">Announcements${un?' ('+un+' new)':''}</button></div>`+(S.view=='mat'?`<h1>CS301 Data Structures</h1><p class="mut sm">Week ${CUR} of 15</p>`+stuMat():'<h1>Announcements</h1>'+stuAnn());
+ else b=`<div class="nav"><button class="${S.view=='mods'?'on':''}" data-a="view" data-v="mods">Modules</button><button class="${S.view=='anns'?'on':''}" data-a="view" data-v="anns">Announcements</button></div>`+(S.view=='comp'?comp():S.view=='anns'?profAnns():profMods());
+ $('#app').innerHTML=`<header class="top"><span class="brand">Scholera</span><b>CS301 Data Structures</b><span class="mut sm">Semester 7</span><span class="grow"></span><div class="seg" role="group" aria-label="View as"><button class="${stu?'':'on'}" data-a="role" data-v="prof">Professor</button><button class="${stu?'on':''}" data-a="role" data-v="student">Student view</button></div></header><div class="demo">Demo data <button class="btn" data-a="seed">Load week-14 sample course</button><button class="btn" data-a="empty">Reset to empty course</button><span>Everything is saved in this browser.</span></div><main>${b}</main>`;
+ $('#toast').innerHTML=S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'';if(id){const e=document.getElementById(id);if(e){e.focus();try{e.setSelectionRange(ss,ss)}catch(x){}}}}
+const $=s=>document.querySelector(s);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.type=='checkbox'&&e.target!=t)return;const a=t.dataset.a,v=t.dataset.v,i=t.dataset.i;
+ if(a=='role'){S.role=v;S.view=v=='student'?'mat':'mods'}
+ else if(a=='view'){S.view=v;S.pg=0}
+ else if(a=='seed'){D=seed();S.open={};S.cur=null;S.view=S.role=='student'?'mat':'mods'}
+ else if(a=='empty'){D={mods:[],mats:[],studs:seed().studs,anns:[],read:{}};S.open={};S.cur=null;S.view=S.role=='student'?'mat':'mods'}
+ else if(a=='chip')S.wk=v=='all'?'all':+v;
+ else if(a=='tog')S.open[i]=!S.open[i];
+ else if(a=='openf'){const m=D.mats.find(x=>x.id==i);m.new=false;save();return toast('Opening “'+m.name+'” (demo file, nothing downloads)')}
+ else if(a=='nm')S.nm=!S.nm;
+ else if(a=='mk'){const w=+$('#nw').value,t=$('#nt').value.trim();if(!w||!t)return toast('Add a week number and a title');D.mods.push({id:'m'+(++S.uid),week:w,title:t,pub:false});S.nm=false;S.open['m'+S.uid]=true}
+ else if(a=='pub'){const m=mod(i);m.pub=!m.pub;if(m.pub)D.mats.forEach(x=>{if(x.mod==i&&x.st=='ready')x.new=true})}
+ else if(a=='rm')D.mats=D.mats.filter(x=>x.id!=i);
+ else if(a=='retry'){const m=D.mats.find(x=>x.id==i);m.st='uploading';m.prog=0;m.fail=false}
+ else if(a=='comp'){const m=D.mods.slice().sort((x,y)=>y.week-x.week).find(x=>!x.pub)||D.mods[D.mods.length-1];if(!m)return toast('Create a module first');S.comp={t:'',b:'',mod:m.id,files:D.mats.filter(x=>x.mod==m.id&&x.st=='ready').map(x=>x.id)};S.view='comp'}
+ else if(a=='ctgl'){const f=S.comp.files;f.includes(i)?f.splice(f.indexOf(i),1):f.push(i);return save()}
+ else if(a=='send'){const c=S.comp,m=mod(c.mod);m.pub=true;D.mats.forEach(x=>{if(x.mod==c.mod&&x.st=='ready')x.new=true});const n=D.anns.length+1,a2={id:'a'+n+Date.now(),n,title:c.t.trim(),body:c.b,files:c.files.slice(),st:'sending',sent:0,when:'Just now',opened:[]};D.anns.unshift(a2);S.cur=a2.id;S.view='rep';S.pg=0;S.sec='All'}
+ else if(a=='stop'){const x=D.anns.find(y=>y.id==S.cur);done(x);x.st='stopped'}
+ else if(a=='oann'){S.cur=i;if(S.role=='student'){D.read[i]=1;S.view='annr'}else{S.view='rep';S.pg=0;S.sec='All'}}
+ else if(a=='sec'){S.sec=v;S.pg=0}else if(a=='pg')S.pg+=+v;
+ else if(a=='remind'){const x=D.anns.find(y=>y.id==S.cur);x.rem=true;toast('Reminder sent');setTimeout(()=>{const n=D.studs.filter(s=>!x.opened.includes(s.id));x.opened=x.opened.concat(n.filter((s,k)=>k%5<2).map(s=>s.id));save();draw()},1500)}
+ save();draw()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='q'){S.q=t.value;draw()}else if(t.id=='ct')S.comp.t=t.value,draw();else if(t.id=='cb')S.comp.b=t.value});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='cm'){S.comp.mod=t.value;S.comp.files=D.mats.filter(x=>x.mod==t.value&&x.st=='ready').map(x=>x.id);draw()}
+ if(t.dataset.mod&&t.files){[...t.files].forEach(f=>D.mats.push({id:'u'+(++S.uid),mod:t.dataset.mod,name:f.name,size:Math.max(1,Math.round(f.size/1024)),st:'uploading',prog:0,fail:Math.random()<.25}));S.open[t.dataset.mod]=true;save();draw()}});
+draw();
+</script></body></html>
