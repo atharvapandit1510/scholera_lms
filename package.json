@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "A small course modules and announcements app with persistent file storage.",
-  "main": "server.js",
+  "main": "index.js",
   "scripts": {
     "start": "node server.js",
     "test": "node --test"
@@ -12,7 +12,12 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "express": "^5.1.0",
     "multer": "^2.0.2"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
   }
 }

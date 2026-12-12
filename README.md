@@ -1,6 +1,6 @@
 # Scholera LMS
 
-A small, deployable course page for modules, course files, and announcements. It keeps the prototype's blue, gray, and status colors, but replaces generated demo records and browser-only storage with a Node API and persistent server-side data.
+A small course page for modules, course files, and announcements. It keeps the prototype's blue, gray, and status colors and uses persistent server-side data instead of generated records.
 
 ## Run locally
 
@@ -11,13 +11,20 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000. Create modules, upload files (up to 50 MB each), publish modules, and post announcements. The default local data directory is `data/`; set `DATA_DIR` to move it. Local development allows edits without a password.
+Open http://localhost:3000. Create modules, upload files (up to 50 MB each locally), publish modules, and post announcements. Local data is stored in `data/`; set `DATA_DIR` to move it. Local development allows edits without a password.
 
-## Deploy on Render
+## Deploy on Vercel
 
-The included `render.yaml` configures a Node web service and a 1 GB persistent disk at `/var/data`. In Render, create a Blueprint from this repository and set a strong `ADMIN_PASSWORD` secret in the service environment before the first deploy. Production startup intentionally fails without it. Professor write actions prompt for this shared password; students can view published modules, download files, and read announcements without it. Use HTTPS, which Render provides.
+Import this repository into Vercel (or deploy it with the Vercel CLI), then connect two storage integrations:
 
-The shared password is a simple small-course gate, not individual accounts or role-based identity. Do not put sensitive student records in this app. Course data and uploads live on the mounted disk; back that disk up before significant use. A persistent disk requires a paid Render service and supports one app instance.
+1. Create/connect a Neon Postgres database and make sure `DATABASE_URL` is available to the project.
+2. Create and connect a **private** Vercel Blob store. The connection supplies `BLOB_STORE_ID` and Vercel-managed credentials; no public file URLs are exposed.
+3. Add a strong `ADMIN_PASSWORD` environment variable in Vercel's project settings.
+4. Deploy. The API creates its tables on the first request.
+
+Vercel detects the root Express app in `index.js`; `vercel.json` sets a 30-second function limit and includes the HTML page. Vercel's function request limit means this server-upload flow accepts files up to 4 MB. Local uploads allow up to 50 MB. The existing local JSON data in `data/` is not automatically copied to Neon; add that course content after deployment or migrate it separately.
+
+The professor password is a shared write gate, not individual accounts or role-based identity. Course pages and published files are readable by anyone with the site URL; do not put sensitive student records in this app. Neon and Vercel Blob retain data across deployments.
 
 ## Scope
 
