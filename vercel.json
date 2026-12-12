@@ -1,8 +1,0 @@
-{
-  "functions": {
-    "index.js": {
-      "maxDuration": 30,
-      "includeFiles": "index.html"
-    }
-  }
-}
